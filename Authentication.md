@@ -8,11 +8,11 @@ Up to know a symmetric authentication is used so every time a user requests some
 > This could be improved with a asymmetric authentication system, which means that an asynchronous encryption algorithm must be used for the signature. If this is the case we could build a public key infrastructure and the other services could validate token by their self with the public key, which is offered then from the authentication server. With this solution the other services wouldn't have to as the authentication every time for validating a token if they get a request which requires authentication or authorization.
 
 In this case the system has different parts which require authentication or you have to be logged in to see certain parts. The different parts are:
-* REST-API of the resource server
+* REST-API of the Resource server
 * Certain routes of the SPA
 
-# Authentication for the REST-API of the resource server
-For the Authentication in the Microservices the JTW (https://github.com/auth0/java-jwt) library from auth0 is used. To protect certain routes of the recource server, you first have to configure the web security of the spring application via an object ([WebSecurityConfig.java](https://github.com/ValerianWeiss/Vue-Application/blob/master/vue-backend-resources/src/main/java/com/vuebackend/security/WebSecurityConfig.java)) In the config you can tell the application which routes should be protected. Now you have protected routes and can add filters to these. If you want to add a filter to your web security filter chain, you have to add it in the configuration, which looks like this:
+# Authentication for the REST-API of the Resource server
+For the Authentication in the Microservices the JTW (https://github.com/auth0/java-jwt) library from auth0 is used. To protect certain routes of the Resource server, you first have to configure the web security of the spring application via an object ([WebSecurityConfig.java](https://github.com/ValerianWeiss/Vue-Application/blob/master/vue-backend-resources/src/main/java/com/vuebackend/security/WebSecurityConfig.java)) In the config you can tell the application which routes should be protected. Now you have protected routes and can add filters to these. If you want to add a filter to your web security filter chain, you have to add it in the configuration, which looks like this:
 
 [WebSecurityConfig.java](https://github.com/ValerianWeiss/Vue-Application/blob/master/vue-backend-resources/src/main/java/com/vuebackend/security/WebSecurityConfig.java)
 
@@ -74,4 +74,4 @@ function checkAuthentication (to: Route, from: Route, next: any) {
 }
 ```
 
-This function is bound to the _**beforeEnter**_ variable of each route which needs to be protected. The function itself does pretty much the same thing like the resource server. It sends a request with the user token to the authentication server. The token is getting validated and the front end receives a response. Depending on that response the Router is pushing the next Router-View or redirects the user to the login page.
+This function is bound to the _**beforeEnter**_ variable of each route which needs to be protected. The function itself does pretty much the same thing like the Resource server. It sends a request with the user token to the authentication server. The token is getting validated and the front end receives a response. Depending on that response the Router is pushing the next Router-View or redirects the user to the login page.
