@@ -6,7 +6,7 @@ In General the Application consists out of 5 components:
 * A MySql database
 * A Tomcat web server which contains the Vue front end
 
-![Diagram of project structure](https://github.com/ValerianWeiss/Vue-Application/blob/auth/ProjectStructure.PNG?raw=true)
+![Diagram of project structure](https://github.com/ValerianWeiss/IoT-Monitor/blob/c19b6e902882070451aa90d8d7812113d45d9509/ProjectStructure.PNG)
 
 # Authentication server
 The Authentication server is managing the authentication and authorization of the users. That means if a user wants to login or register, the user is talking to the Authentication server. If a user is requesting a resource (e.g. GET-Request) on the Resource server which is protected and you have to be logged in to get a response, the Resource server will send a request to the Authentication server, and asks him if the user is logged in.
