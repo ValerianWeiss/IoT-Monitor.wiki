@@ -1,8 +1,10 @@
-In General the Application consists out of 5 components:
+In General the Application consists out of 7 components:
 
 * A Authentication server (Spring Boot Microservice)
 * A Resource server (Spring Boot Microservice)
 * A Websocket server (Spring Boot Microservice)
+* A service registry (Spring Boot Microservice)
+* A API gateway (Spring Boot Microservice)
 * A MySql database
 * A Tomcat web server which contains the Vue front end
 
