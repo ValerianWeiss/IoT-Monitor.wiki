@@ -12,7 +12,7 @@ In General the Application consists out of 5 components:
 The Authentication server is managing the authentication and authorization of the users. That means if a user wants to login or register, the user is talking to the Authentication server. If a user is requesting a resource (e.g. GET-Request) on the Resource server which is protected and you have to be logged in to get a response, the Resource server will send a request to the Authentication server, and asks him if the user is logged in.
 To validate if a user is logged in, JWTs are used. So as a users you will always send a JWT with your requests, which can be validated.
 
-# Resource server
+# Resources server
 The Resource server is a gateway to the Database and offers a REST-API which the User can access via the Vue front end. The data which will be returned will be visualized in the front end.
 
 # Websocket server
