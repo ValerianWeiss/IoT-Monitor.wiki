@@ -1,11 +1,11 @@
-In this project JWT (Json Web Tokens) are used to authenticate users. These tokens are getting stored in the localstorage of the browser. A JWT looks as follows:
+In this project JWT (Json Web Tokens) are used to authenticate and authorize users. These tokens are getting stored in the localstorage of the browser. A JWT looks as follows:
  
 ```_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c_```
 
-As you can see it has a certain format and you can also store different kinds of information in it. These tokens also include a signature from the authentication. With this signature (and other data) you can check if a token is valid and got issued from the Authentication server. That means we can check the authenticity and the authority with these tokens. 
-Up to now a symmetric authentication is used (for further information about JWTs check out [https://jwt.io/introduction/](https://jwt.io/introduction/)). So every time a user requests something where he has to be logged in or personal data, the system will send a request with the token of the user to the Authentication server, where the token is getting validated. Depending on the response of the Authentication server the user is allowed or not allowed to access the requested data.
+As you can see it has a certain format and you can also store different kinds of information in it. These tokens include a signature. With this signature (and other data) you can check if a token is valid and got issued from the Authentication server. That means we can check the authenticity and the authority with these tokens. 
+Up to now a symmetric authentication is used (for further information about JWTs check out [https://jwt.io/introduction/](https://jwt.io/introduction/)). So every time a user requests something where he has to be logged in, or personal data, the system will send a request with the token of the user to the Authentication server, where the token is getting validated. Depending on the response of the Authentication server the user is allowed or not allowed to access the requested data.
 
-> This could be improved with a asymmetric authentication system, which means that an asynchronous encryption algorithm must be used for the signature. If this is the case we could build a public key infrastructure and the other services could validate token by their self with the public key, which is offered then from the Authentication server. With this solution the other services wouldn't have to as the authentication every time for validating a token if they get a request which requires authentication or authorization.
+> This could be improved with a asymmetric authentication system, which means that an asynchronous encryption algorithm must be used for the signature. If this is the case we could build a public key infrastructure and the other services could validate token by their self with the public key, which is offered by the Authentication server. With this solution the other services wouldn't have to ask the authentication server every time to validate the token if they get a request which requires authentication or authorization.
 
 In this case the system has different parts which require authentication or you have to be logged in to see certain parts. The different parts are:
 * REST-API of the Resource server
@@ -75,3 +75,5 @@ function checkAuthentication (to: Route, from: Route, next: any) {
 ```
 
 This function is bound to the _**beforeEnter**_ variable of each route which needs to be protected. The function itself does pretty much the same thing like the Resource server. It sends a request with the user token to the Authentication server. The token is getting validated and the front end receives a response. Depending on that response the Router is pushing the next Router-View or redirects the user to the login page.
+
+
